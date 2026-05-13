@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正規表現チェッカー | Binance Style</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="top-nav-dark">
+        <div class="nav-container">
+            <div class="brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 24L0 12L12 0L24 12L12 24ZM12 19.5L19.5 12L12 4.5L4.5 12L12 19.5ZM12 15L9 12L12 9L15 12L12 15Z"
+                        fill="#FCD535" />
+                </svg>
+
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-band-dark">
+            <div class="container">
+                <h1>REGEX CHECKER</h1>
+                <p class="subtitle">リアルタイムで正規表現のパターンをテスト・検証</p>
+            </div>
+        </section>
+
+        <section class="app-section">
+            <div class="container">
+                <div class="checker-card">
+                    <div class="input-group" id="regex-input-group">
+                        <label for="regex-pattern">正規表現 (Regular Expression)</label>
+                        <div class="regex-input-wrapper">
+                            <span class="slash">/</span>
+                            <input type="text" id="regex-pattern" class="search-input-on-dark"
+                                placeholder="^([a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})$" value="\d+">
+                            <span class="slash">/</span>
+                            <input type="text" id="regex-flags" class="search-input-on-dark flags-input"
+                                placeholder="gm" value="g">
+                        </div>
+                        <span id="error-message" class="error-message">無効な正規表現です</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="test-string">テスト文字列 (Test String)</label>
+                        <textarea id="test-string" class="search-input-on-dark textarea-dark"
+                            placeholder="ここにテストしたい文字列を入力してください...">The price of 1 Bitcoin is 79065 dollars. The previous ATH was 73000 dollars.</textarea>
+                    </div>
+
+                    <div class="result-group">
+                        <div class="result-header">
+                            <h2>マッチ結果 (Match Result)</h2>
+                            <div class="trust-badge">
+                                <span id="match-count" class="badge-count">0</span> <span id="match-text">Matches</span>
+                            </div>
+                        </div>
+                        <div id="result-output" class="result-output">
+                            No matches yet.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer-light">
+        <div class="container">
+            <p>© yumis2003-ops</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
